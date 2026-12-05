@@ -1,7 +1,12 @@
+using DSW1_T2_PortasMariluz.Interfaces;
+using DSW1_T2_PortasMariluz.Repositories;
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IVehiculoRepositorio, VehiculoRepositorio>();
 
 var app = builder.Build();
 
@@ -22,7 +27,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Vehiculo}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 
