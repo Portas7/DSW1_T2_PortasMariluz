@@ -119,5 +119,75 @@ namespace DSW1_T2_PortasMariluz.Repositories
 
             return cmd.ExecuteNonQuery();
         }
+
+        public IEnumerable<Vehiculo> BuscarVehiculos(string marca, string modelo)
+        {
+            List<Vehiculo> lista = new List<Vehiculo>();
+
+            using SqlConnection cn = new SqlConnection(cadenaConexion);
+
+            using SqlCommand cmd = new SqlCommand("usp_BuscarVehiculos", cn);
+
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@Marca", SqlDbType.VarChar, 60).Value =
+                marca ?? string.Empty;
+
+            cmd.Parameters.Add("@Modelo", SqlDbType.VarChar, 60).Value =
+                modelo ?? string.Empty;
+
+            cn.Open();
+
+            using SqlDataReader dr = cmd.ExecuteReader();
+
+            while (dr.Read())
+            {
+                lista.Add(new Vehiculo
+                {
+                    Id = Convert.ToInt32(dr["Id"]),
+                    Placa = dr["Placa"].ToString() ?? "",
+                    Marca = dr["Marca"].ToString() ?? "",
+                    Modelo = dr["Modelo"].ToString() ?? "",
+                    Anio = Convert.ToInt32(dr["Anio"]),
+                    Precio = Convert.ToDecimal(dr["Precio"]),
+                    Estado = dr["Estado"].ToString() ?? ""
+                });
+            }
+
+            return lista;
+        }
+
+        public int ReservarVehiculo(int id)
+        {
+            using SqlConnection cn = new SqlConnection(cadenaConexion);
+
+            using SqlCommand cmd = new SqlCommand("usp_ReservarVehiculo", cn);
+
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@Id", SqlDbType.Int).Value = id;
+
+            cn.Open();
+
+            return cmd.ExecuteNonQuery();
+        }
+
+        public int FinalizarReserva(int id)
+        {
+            using SqlConnection cn = new SqlConnection(cadenaConexion);
+
+            using SqlCommand cmd = new SqlCommand("usp_FinalizarReserva", cn);
+
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            cmd.Parameters.Add("@Id", SqlDbType.Int).Value = id;
+
+            cn.Open();
+
+            return cmd.ExecuteNonQuery();
+        }
+
+
+
     }
 }

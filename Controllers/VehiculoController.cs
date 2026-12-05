@@ -131,6 +131,73 @@ namespace DSW1_T2_PortasMariluz.Controllers
         }
 
 
-    }
+
+
+        [HttpGet]
+        public IActionResult Buscar(string marca = "", string modelo = "")
+        {
+            var vehiculos = repositorio.BuscarVehiculos(marca, modelo);
+
+            ViewBag.Marca = marca;
+            ViewBag.Modelo = modelo;
+
+            return View(vehiculos);
+        }
+
+
+
+        [HttpGet]
+        public IActionResult Detalle(int id)
+        {
+            var vehiculo = repositorio.BuscarPorId(id);
+
+            if (vehiculo == null)
+            {
+                return NotFound();
+            }
+
+            return View(vehiculo);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Reservar(int id)
+        {
+            int resultado = repositorio.ReservarVehiculo(id);
+
+            if (resultado > 0)
+            {
+                TempData["Mensaje"] = "Vehículo reservado correctamente.";
+            }
+            else
+            {
+                TempData["Error"] = "El vehículo no está disponible.";
+            }
+
+            return RedirectToAction("Detalle", new { id });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult FinalizarReserva(int id)
+        {
+            int resultado = repositorio.FinalizarReserva(id);
+
+            if (resultado > 0)
+            {
+                TempData["Mensaje"] = "Reserva finalizada correctamente.";
+            }
+            else
+            {
+                TempData["Error"] = "No se pudo finalizar la reserva.";
+            }
+
+            return RedirectToAction("Detalle", new { id });
+        }
+
+
+
+
+    } 
 
 }

@@ -1,0 +1,83 @@
+﻿@model IEnumerable<DSW1_T2_PortasMariluz.Models.Vehiculo>
+
+@{
+    ViewData["Title"] = "Buscar vehículos";
+}
+
+<h2 class="mb-4">Buscar vehículos</h2>
+
+<form asp-action="Buscar" method="get" class="row mb-4">
+
+    <div class="col-md-4">
+        <label class="form-label">Marca</label>
+        <input type="text" name="marca"
+               value="@ViewBag.Marca"
+               class="form-control"
+               placeholder="Ingrese la marca" />
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Modelo</label>
+        <input type="text" name="modelo"
+               value="@ViewBag.Modelo"
+               class="form-control"
+               placeholder="Ingrese el modelo" />
+    </div>
+
+    <div class="col-md-4 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">
+            Buscar
+        </button>
+
+        <a asp-action="Buscar" class="btn btn-secondary ms-2">
+            Limpiar
+        </a>
+    </div>
+
+</form>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Placa</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Año</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Placa</td>
+                <td>@item.Marca</td>
+                <td>@item.Modelo</td>
+                <td>@item.Anio</td>
+                <td>@item.Precio.ToString("F2")</td>
+                <td>@item.Estado</td>
+                <td>
+                    <a asp-action="Detalle"
+                       asp-route-id="@item.Id"
+                       class="btn btn-info btn-sm">
+                        Ver detalle
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No se encontraron vehículos.
+    </div>
+}
+
+<a asp-action="Index" class="btn btn-secondary">
+    Volver al listado
+</a>

@@ -13,5 +13,14 @@ namespace DSW1_T2_PortasMariluz.Interfaces
         int ActualizarVehiculo(Vehiculo vehiculo);
 
         int EliminarVehiculo(int id);
+
+
+        IEnumerable<Vehiculo> BuscarVehiculos(string marca, string modelo);
+
+        int ReservarVehiculo(int id);
+
+        int FinalizarReserva(int id);
+
+
     }
 }

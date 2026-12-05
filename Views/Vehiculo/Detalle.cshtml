@@ -1,0 +1,98 @@
+﻿@model DSW1_T2_PortasMariluz.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Detalle del vehículo";
+}
+
+<h2 class="mb-4">Detalle del vehículo</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="card shadow-sm">
+
+    <div class="card-header bg-dark text-white">
+        Información del vehículo
+    </div>
+
+    <div class="card-body">
+
+        <p><strong>Id:</strong> @Model.Id</p>
+
+        <p><strong>Placa:</strong> @Model.Placa</p>
+
+        <p><strong>Marca:</strong> @Model.Marca</p>
+
+        <p><strong>Modelo:</strong> @Model.Modelo</p>
+
+        <p><strong>Año:</strong> @Model.Anio</p>
+
+        <p><strong>Precio:</strong> @Model.Precio.ToString("F2")</p>
+
+        <p>
+            <strong>Estado:</strong>
+
+            @if (Model.Estado == "Disponible")
+            {
+                <span class="badge bg-success">Disponible</span>
+            }
+            else if (Model.Estado == "Reservado")
+            {
+                <span class="badge bg-warning text-dark">Reservado</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">@Model.Estado</span>
+            }
+        </p>
+
+        <hr />
+
+        @if (Model.Estado == "Disponible")
+        {
+            <form asp-action="Reservar"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <button type="submit" class="btn btn-success">
+                    Reservar vehículo
+                </button>
+
+            </form>
+        }
+        else if (Model.Estado == "Reservado")
+        {
+            <form asp-action="FinalizarReserva"
+                  asp-route-id="@Model.Id"
+                  method="post">
+
+                <button type="submit" class="btn btn-warning">
+                    Finalizar reserva
+                </button>
+
+            </form>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                Este vehículo no está disponible para reservas.
+            </div>
+        }
+
+        <a asp-action="Buscar" class="btn btn-secondary mt-3">
+            Volver a buscar
+        </a>
+
+    </div>
+</div>
